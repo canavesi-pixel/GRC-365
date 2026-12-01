@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground | Antonella Canavesi</title>
+<meta name="description" content="Welcome to the playground! Experiments in type, responsive layout, and animation from Antonella Canavesi's web design work.">
+<meta name="author" content="Antonella Canavesi">
+<link rel="icon" type="image/png" href="fishvector2.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --navy: #2c3968;
+        --plum: #453257;
+        --teal: #3f7686;
+        --periwinkle: #6f6f9c;
+        --lavender: #8f93c0;
+        --ink: #3d3a3f;
+        --paper: #fffdf9;
+        --pad: 64px;
+    }
+    * { box-sizing: border-box; }
+    body {
+        background: linear-gradient(160deg, #eef2f7 0%, #f4eef7 100%);
+        margin: 0;
+        padding: 48px 0;
+    }
+    img { max-width: 100%; height: auto; }
+    #page {
+        width: 100%;
+        max-width: 1024px;
+        min-height: 0;
+        background: var(--paper);
+        margin: 0 auto;
+        padding: 0 var(--pad) 64px var(--pad);
+        box-shadow: 5px 8px 20px rgba(45, 57, 104, 0.3), 0 0 0 1px rgba(45, 57, 104, 0.08);
+        display: flex;
+        flex-direction: column;
+    }
+    .banner {
+        width: calc(100% + 2 * var(--pad));
+        max-width: none;
+        height: 220px;
+        margin: 0 calc(-1 * var(--pad)) 40px calc(-1 * var(--pad));
+        overflow: hidden;
+    }
+    .banner img {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    nav.tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 0 40px 0;
+        position: relative;
+        z-index: 50;
+    }
+    nav.tabs a {
+        font: 700 12.5pt/1em 'Baloo 2', sans-serif;
+        letter-spacing: 0.3px;
+        text-decoration: none;
+        color: var(--periwinkle);
+        background: #f4eef7;
+        padding: 10px 26px;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    nav.tabs a:hover {
+        color: var(--plum);
+        border-color: var(--lavender);
+    }
+    nav.tabs a.active {
+        color: var(--paper);
+        background: var(--plum);
+        box-shadow: 2px 3px 0px var(--lavender);
+    }
+    nav.tabs .dropdown {
+        position: relative;
+        display: flex;
+    }
+    nav.tabs .dropdown-toggle::after {
+        content: "";
+        display: inline-block;
+        margin-left: 10px;
+        vertical-align: middle;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        border-top: 5px solid currentColor;
+        transition: transform 0.2s ease;
+    }
+    nav.tabs .dropdown:hover .dropdown-toggle::after,
+    nav.tabs .dropdown:focus-within .dropdown-toggle::after {
+        transform: rotate(180deg);
+    }
+    nav.tabs .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-6px);
+        min-width: 100%;
+        padding-top: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    }
+    nav.tabs .dropdown:hover .dropdown-menu,
+    nav.tabs .dropdown:focus-within .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+    nav.tabs .dropdown-menu a {
+        display: block;
+        text-align: center;
+        white-space: nowrap;
+        border-radius: 0;
+        padding: 12px 22px;
+        background: var(--paper);
+        color: var(--plum);
+        border: 2px solid #e3e0ee;
+        border-bottom-width: 1px;
+        box-shadow: none;
+    }
+    nav.tabs .dropdown-menu a:first-child { border-radius: 16px 16px 0 0; }
+    nav.tabs .dropdown-menu a:last-child  { border-radius: 0 0 16px 16px; border-bottom-width: 2px; }
+    nav.tabs .dropdown-menu a:hover {
+        background: #f4eef7;
+        border-color: var(--lavender);
+    }
+    nav.tabs .dropdown-menu a.current {
+        background: var(--plum);
+        color: var(--paper);
+    }
+    h1 {
+        font: 700 56pt/1.0em 'Baloo 2', cursive;
+        text-align: center;
+        color: var(--plum);
+        text-shadow: 3px 3px 0px var(--lavender);
+        margin: 0;
+        max-width: 100%;
+    }
+    p.intro {
+        text-align: center;
+        font: 600 15pt/1.5em 'Nunito', sans-serif;
+        color: var(--ink);
+        max-width: 620px;
+        margin: 8px auto 24px auto;
+    }
+    .highlight {
+        color: var(--teal);
+        font-weight: 700;
+    }
+    .scene {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        background: linear-gradient(180deg, #cfe0f1 0%, #e9eef8 55%, #f4eef7 100%);
+        border: 2px solid #e3e0ee;
+        padding: 165px 20px 0 20px;
+        margin-bottom: 8px;
+    }
+    .scene::before {
+        content: "";
+        position: absolute;
+        top: 22px;
+        right: 34px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #fff4c9 0%, #f7d98c 70%);
+        box-shadow: 0 0 0 10px rgba(247, 217, 140, 0.28), 0 0 0 22px rgba(247, 217, 140, 0.14);
+    }
+    .cloud {
+        position: absolute;
+        height: 26px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        animation: drift 40s linear infinite;
+        z-index: 0;
+    }
+    .cloud::before, .cloud::after {
+        content: "";
+        position: absolute;
+        background: inherit;
+        border-radius: 50%;
+    }
+    .cloud::before { width: 34px; height: 34px; left: 14px; top: -16px; }
+    .cloud::after  { width: 24px; height: 24px; left: 44px; top: -10px; }
+    .cloud.c1 { width: 84px; top: 40px;  left: -100px; }
+    .cloud.c2 { width: 64px; top: 120px; left: -100px; animation-duration: 55s; animation-delay: -22s; opacity: 0.8; }
+    .cloud.c3 { width: 74px; top: 70px;  left: -100px; animation-duration: 48s; animation-delay: -38s; }
+    @keyframes drift {
+        from { transform: translateX(0); }
+        to   { transform: translateX(calc(100vw + 200px)); }
+    }
+    .ground { 
+        position: absolute;
+        left: -5%;
+        right: -5%;
+        bottom: 0;
+        height: 96px;
+        background: linear-gradient(180deg, #8dbfc0 0%, #5f9ba6 100%);
+        border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+        z-index: 0;
+    }
+    .ground::before {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; top: 14px; bottom: 0;
+        background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,0.12) 22px 24px);
+        border-radius: inherit;
+    }
+    .fence {
+        position: absolute;
+        left: 0; right: 0;
+        bottom: 70px;
+        height: 54px;
+        background:
+            linear-gradient(#b9a6c9, #b9a6c9) 0 14px / 100% 6px no-repeat,
+            linear-gradient(#b9a6c9, #b9a6c9) 0 34px / 100% 6px no-repeat,
+            repeating-linear-gradient(90deg, #cdbfdb 0 16px, transparent 16px 26px);
+        -webkit-mask: linear-gradient(#000, #000);
+        opacity: 0.8;
+        z-index: 0;
+    }
+    .playground {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        padding-bottom: 38px;
+    }
+    .station {
+        position: relative;
+        width: 270px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        border-radius: 18px;
+    }
+    .station:focus-visible { outline: 4px solid var(--teal); outline-offset: 6px; }
+    .sign {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 14px;
+        padding: 8px 22px 9px 22px;
+        font: 800 17pt/1em 'Baloo 2', cursive;
+        color: var(--paper);
+        background: var(--plum);
+        border-radius: 14px;
+        border: 3px solid var(--paper);
+        box-shadow: 0 0 0 2px var(--plum), 3px 5px 0 var(--lavender);
+        text-align: center;
+        transition: transform 0.2s ease;
+    }
+    .sign::after { 
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -13px;
+        margin-left: -8px;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 11px solid var(--plum);
+    }
+    .station:nth-child(2) .sign { background: var(--teal); box-shadow: 0 0 0 2px var(--teal), 3px 5px 0 var(--lavender); }
+    .station:nth-child(2) .sign::after { border-top-color: var(--teal); }
+    .station:nth-child(3) .sign { background: var(--navy); box-shadow: 0 0 0 2px var(--navy), 3px 5px 0 var(--lavender); }
+    .station:nth-child(3) .sign::after { border-top-color: var(--navy); }
+    .station:hover .sign, .station:focus-visible .sign { transform: translateY(-4px) scale(1.05); }
+    @media (hover: hover) and (min-width: 751px) {
+        .sign {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            box-shadow: none !important;
+        }
+        .sign::after { display: none; }
+    }
+    .equip {
+        position: relative;
+        z-index: 1;
+        width: 270px;
+        height: auto;
+        display: block;
+        overflow: visible;
+    }
+    .station::after { 
+        content: "";
+        position: absolute;
+        left: 8px; right: 8px;
+        bottom: -24px;
+        height: 44px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at 50% 30%, #8dbfc0 0%, #5f9ba6 100%);
+        z-index: 0;
+    }
+    .swing-l, .swing-r { transform-origin: 90px 22px; }
+    .swing-r { transform-origin: 150px 22px; }
+    .station:hover .swing-l, .station:focus-visible .swing-l { animation: swing 1.6s ease-in-out infinite; }
+    .station:hover .swing-r, .station:focus-visible .swing-r { animation: swing 1.6s ease-in-out infinite reverse; }
+    @keyframes swing {
+        0%, 100% { transform: rotate(-16deg); }
+        50%      { transform: rotate(16deg); }
+    }
+    .rider {
+        offset-path: path("M72 60 Q150 66 198 142");
+        offset-distance: 0%;
+        offset-rotate: 0deg;
+    }
+    .station:hover .rider, .station:focus-visible .rider { animation: ride 1.6s ease-in infinite; }
+    @keyframes ride {
+        0%   { offset-distance: 0%; opacity: 1; }
+        85%  { offset-distance: 100%; opacity: 1; }
+        100% { offset-distance: 100%; opacity: 0; }
+    }
+    .spin { transform-box: view-box; }
+    .station:hover .spin, .station:focus-visible .spin { animation: spin 3s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .peek {
+        position: absolute;
+        bottom: calc(100% + 1px);
+        left: 50%;
+        width: 220px;
+        padding: 14px 16px 16px 16px;
+        background: var(--paper);
+        border: 2px solid var(--lavender);
+        border-radius: 16px;
+        box-shadow: 3px 5px 14px rgba(69, 50, 87, 0.3);
+        text-align: center;
+        font: 600 11.5pt/1.4em 'Nunito', sans-serif;
+        color: var(--ink);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateX(-50%) translateY(8px);
+        transition: none;
+        z-index: 20;
+    }
+    .peek::before {
+        content: "";
+        position: absolute;
+        bottom: -9px;
+        left: 50%;
+        width: 14px;
+        height: 14px;
+        background: var(--paper);
+        border-right: 2px solid var(--lavender);
+        border-bottom: 2px solid var(--lavender);
+        transform: translateX(-50%) rotate(45deg);
+    }
+    .station:hover, .station:focus-visible { z-index: 10; }
+    .station:hover .peek,
+    .station:focus-visible .peek {
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+    .peek strong {
+        display: block;
+        font: 700 13pt/1.2em 'Baloo 2', cursive;
+        color: var(--plum);
+        margin-bottom: 4px;
+    }
+    .peek .demo { margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .demo.type-demo { font: 800 24pt/1em 'Baloo 2', cursive; color: var(--plum); }
+    .demo.type-demo span:nth-child(2) { font: italic 400 22pt/1em 'Nunito', sans-serif; color: var(--teal); }
+    .demo.type-demo span:nth-child(3) { font: 700 18pt/1em 'Nunito', sans-serif; color: var(--periwinkle); letter-spacing: 2px; }
+    .demo.resp-demo span { display: block; height: 30px; border-radius: 6px; background: var(--lavender); }
+    .demo.resp-demo span:nth-child(1) { width: 70px; }
+    .demo.resp-demo span:nth-child(2) { width: 44px; background: var(--teal); }
+    .demo.resp-demo span:nth-child(3) { width: 26px; background: var(--plum); }
+    .demo.anim-demo span { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--teal); animation: hop 0.9s ease-in-out infinite; }
+    .demo.anim-demo span:nth-child(2) { background: var(--periwinkle); animation-delay: 0.15s; }
+    .demo.anim-demo span:nth-child(3) { background: var(--plum); animation-delay: 0.3s; }
+    @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .signature-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin-top: auto;
+        padding-top: 40px;
+    }
+    .signature-row img {
+        height: 35px;
+        width: auto;
+        opacity: 0.85;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .cloud, .demo span { animation: none !important; }
+        .station:hover .swing-l, .station:hover .swing-r, .station:hover .rider, .station:hover .spin,
+        .station:focus-visible .swing-l, .station:focus-visible .swing-r, .station:focus-visible .rider, .station:focus-visible .spin { animation: none !important; }
+        .sign { transition: none; }
+    }
+    @media (max-width: 900px) and (min-width: 751px) {
+        .station { width: 235px; }
+        .equip { width: 235px; }
+        .sign { font-size: 15pt; }
+        .peek { width: 200px; }
+    }
+    @media (max-width: 750px) {
+        :root { --pad: 20px; }
+        body { padding: 0; }
+        #page { min-height: 0; padding-bottom: 32px; box-shadow: none; }
+        .banner { height: 150px; margin-bottom: 24px; }
+        nav.tabs { gap: 8px; margin-bottom: 28px; }
+        nav.tabs a { font-size: 13pt; padding: 12px 16px; }
+        nav.tabs .dropdown-menu { left: auto; right: 0; transform: translateY(-6px); }
+        nav.tabs .dropdown:hover .dropdown-menu,
+        nav.tabs .dropdown:focus-within .dropdown-menu { transform: translateY(0); }
+        nav.tabs .dropdown-menu a { padding: 14px 14px; }
+        h1 { font-size: 34pt; line-height: 1.05em; text-shadow: 2px 2px 0px var(--lavender); }
+        p.intro { font-size: 17pt; line-height: 1.5em; margin: 16px auto 20px auto; }
+        .scene { padding: 40px 12px 0 12px; border-radius: 18px; }
+        .scene::before { width: 54px; height: 54px; top: 16px; right: 20px; }
+        .ground, .fence { display: none; }
+        .playground { flex-direction: column; align-items: center; gap: 84px; padding-bottom: 56px; }
+        .station { width: 100%; max-width: 260px; }
+        .peek { width: 230px; }
+        .signature-row { gap: 12px; padding-top: 32px; }
+        .signature-row img { height: 28px; }
+    }
+</style>
+</head>
+<body>
+<div id="page">
+    <div class="banner">
+        <img src="photo-by-Jeff-Biege.jpg" alt="Ocean waves crashing against a shoreline">
+    </div>
+    <nav class="tabs">
+        <a href="assignment1.html">Home</a>
+        <div class="dropdown">
+            <a href="assignment12.html" class="dropdown-toggle">Portfolio</a>
+            <div class="dropdown-menu">
+                <a href="assignment4.html">Gallery View</a>
+                <a href="assignment5.html">Table View</a>
+                <a href="assignment6.html">Grid View</a>
+            </div>
+        </div>
+        <a href="assignment2.html">Video</a>
+        <a href="assignment7.html">Contact Me!</a>
+        <div class="dropdown">
+            <a href="assignment13.html" class="dropdown-toggle active">Playground</a>
+            <div class="dropdown-menu">
+                <a href="assignment8.html">Type Sample</a>
+                <a href="assignment9.html">Responsive Design</a>
+                <a href="assignment10.html">Animation</a>
+            </div>
+        </div>
+    </nav>
+    <h1>Playground</h1>
+    <p class="intro">This is where I get to experiment and have fun! Hover over a piece of equipment for a <span class="highlight">peek</span>, then hop on to check it out.</p>
+    <section class="scene" aria-label="Choose a playground page">
+        <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+        <div class="fence"></div>
+        <div class="ground"></div>
+        <div class="playground">
+            <a class="station" href="assignment8.html">
+                <span class="sign">Type Sample</span>
+                <div class="peek" aria-hidden="true">
+                    <strong>Type Sample</strong>
+                    Letters, sizes, and styles to play with.
+                    <div class="demo type-demo"><span>Aa</span><span>Bb</span><span>Cc</span></div>
+                </div>
+                <svg class="equip" viewBox="0 0 240 170" aria-hidden="true" focusable="false">
+                    <g stroke="#453257" stroke-width="9" stroke-linecap="round" fill="none">
+                        <line x1="30" y1="22" x2="8" y2="162"/><line x1="30" y1="22" x2="52" y2="162"/>
+                        <line x1="210" y1="22" x2="188" y2="162"/><line x1="210" y1="22" x2="232" y2="162"/>
+                        <line x1="26" y1="22" x2="214" y2="22" stroke-width="12"/>
+                    </g>
+                    <g class="swing-l"><line x1="90" y1="22" x2="90" y2="112" stroke="#6f6f9c" stroke-width="3"/><rect x="72" y="110" width="36" height="9" rx="4.5" fill="#3f7686"/></g>
+                    <g class="swing-r"><line x1="150" y1="22" x2="150" y2="112" stroke="#6f6f9c" stroke-width="3"/><rect x="132" y="110" width="36" height="9" rx="4.5" fill="#8f93c0"/></g>
+                </svg>
+            </a>
+            <a class="station" href="assignment9.html">
+                <span class="sign">Responsive Design</span>
+                <div class="peek" aria-hidden="true">
+                    <strong>Responsive Design</strong>
+                    A layout that bends to fit any screen.
+                    <div class="demo resp-demo"><span></span><span></span><span></span></div>
+                </div>
+                <svg class="equip" viewBox="0 0 240 170" aria-hidden="true" focusable="false">
+                    <g stroke="#453257" stroke-width="8" stroke-linecap="round" fill="none">
+                        <line x1="20" y1="162" x2="44" y2="64"/><line x1="62" y1="162" x2="64" y2="64"/>
+                        <line x1="44" y1="64" x2="76" y2="64" stroke-width="11"/>
+                    </g>
+                    <g stroke="#453257" stroke-width="4" stroke-linecap="round">
+                        <line x1="26" y1="138" x2="62" y2="138"/><line x1="31" y1="114" x2="63" y2="114"/><line x1="36" y1="90" x2="63" y2="90"/>
+                    </g>
+                    <path d="M72 62 Q150 70 204 150" fill="none" stroke="#2c3968" stroke-width="22" stroke-linecap="round"/>
+                    <path d="M72 62 Q150 70 204 150" fill="none" stroke="#7fb1bd" stroke-width="14" stroke-linecap="round"/>
+                    <circle class="rider" r="8" fill="#f7d98c" stroke="#453257" stroke-width="2.5"/>
+                    <line x1="190" y1="152" x2="190" y2="164" stroke="#453257" stroke-width="7" stroke-linecap="round"/>
+                </svg>
+            </a>
+            <a class="station" href="assignment10.html">
+                <span class="sign">Animation</span>
+                <div class="peek" aria-hidden="true">
+                    <strong>Animation</strong>
+                    Watch things move, spin, and bounce.
+                    <div class="demo anim-demo"><span></span><span></span><span></span></div>
+                </div>
+                <svg class="equip" style="transform:translateY(14px)" viewBox="0 0 240 170" aria-hidden="true" focusable="false">
+                    <ellipse cx="120" cy="140" rx="100" ry="22" fill="rgba(44,57,104,0.18)"/>
+                    <rect x="112" y="108" width="16" height="34" rx="6" fill="#453257"/>
+                    <g transform="translate(120 106) scale(1 0.42)"><g class="spin" style="transform-origin:0 0">
+                        <circle r="100" fill="#453257"/>
+                        <path d="M0 0 L90.0 0.0 A90 90 0 0 1 45.0 77.9 Z" fill="#6f6f9c"/><path d="M0 0 L45.0 77.9 A90 90 0 0 1 -45.0 77.9 Z" fill="#3f7686"/><path d="M0 0 L-45.0 77.9 A90 90 0 0 1 -90.0 0.0 Z" fill="#8f93c0"/><path d="M0 0 L-90.0 0.0 A90 90 0 0 1 -45.0 -77.9 Z" fill="#453257"/><path d="M0 0 L-45.0 -77.9 A90 90 0 0 1 45.0 -77.9 Z" fill="#7fb1bd"/><path d="M0 0 L45.0 -77.9 A90 90 0 0 1 90.0 -0.0 Z" fill="#2c3968"/>
+                        <circle r="14" fill="#fffdf9" stroke="#453257" stroke-width="5"/>
+                    </g></g>
+                    <ellipse cx="120" cy="106" rx="14" ry="7" fill="#f7d98c" stroke="#453257" stroke-width="2"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+    <div class="signature-row">
+        <img src="fishvector1.png" alt="Fish icon">
+        <img src="beetlevector1.png" alt="Beetle icon">
+        <img src="fishvector2.png" alt="Fish icon">
+        <img src="beetlevector2.png" alt="Beetle icon">
+        <img src="fishvector1.png" alt="Fish icon">
+        <img src="beetlevector1.png" alt="Beetle icon">
+        <img src="fishvector2.png" alt="Fish icon">
+        <img src="beetlevector2.png" alt="Beetle icon">
+    </div>
+</div>
+</body>
+</html>
