@@ -1,8 +1,12 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Video Introduction</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Introduction | Antonella Canavesi</title>
+<meta name="description" content="Watch a short video introduction from Antonella Canavesi, a graphic design major and seamstress, with a little tour of her assorted interests.">
+<meta name="author" content="Antonella Canavesi">
+<link rel="icon" type="image/png" href="fishvector2.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
     @font-face {
@@ -10,7 +14,7 @@
         src: url(Baloo2-VariableFont_wght.ttf);
     }
     :root {
-        --navy: #2c3968;f
+        --navy: #2c3968;
         --plum: #453257;
         --teal: #3f7686;
         --periwinkle: #6f6f9c;
@@ -18,26 +22,31 @@
         --ink: #3d3a3f;
         --paper: #fffdf9;
         --blush: #f3d9e0;
+        --pad: 64px;
     }
+    * { box-sizing: border-box; }
+    img { max-width: 100%; }
     body {
         background: linear-gradient(160deg, #eef2f7 0%, #f4eef7 100%);
         margin: 0;
         padding: 48px 0;
     }
     #page {
-        width: 1024px;
+        width: 100%;
+        max-width: 1024px;
         min-height: 1224px;
         background: var(--paper);
         margin: 0 auto;
-        padding: 0 64px 64px 64px;
+        padding: 0 var(--pad) 64px var(--pad);
         box-sizing: border-box;
         box-shadow: 5px 8px 20px rgba(45, 57, 104, 0.3), 0 0 0 1px rgba(45, 57, 104, 0.08);
         overflow: hidden;
     }
     .banner {
-        width: calc(100% + 128px);
+        width: calc(100% + 2 * var(--pad));
+        max-width: none;
         height: 220px;
-        margin: 0 -64px 40px -64px;
+        margin: 0 calc(-1 * var(--pad)) 40px calc(-1 * var(--pad));
         overflow: hidden;
     }
     .banner img {
@@ -48,12 +57,13 @@
     }
     nav.tabs {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 12px;
         margin: 0 0 40px 0;
     }
     nav.tabs a {
-        font: 700 12.5pt/1em 'Nunito', sans-serif;
+        font: 700 12.5pt/1em 'Baloo 2', sans-serif;
         letter-spacing: 0.3px;
         text-decoration: none;
         color: var(--periwinkle);
@@ -153,6 +163,7 @@
         margin: 0 auto 16px auto;
         width: 720px;
         max-width: 100%;
+        height: auto;
         border-radius: 14px;
         border: 1px solid dimgray;
         box-shadow: 2px 3px 6px dimgray;
@@ -167,6 +178,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        flex-wrap: wrap;
         gap: 15px;
         margin: 0 0 12px 0;
     }
@@ -211,6 +223,24 @@
         height: 18px;
         fill: var(--paper);
     }
+    @media (max-width: 750px) {
+        :root { --pad: 20px; }
+        body { padding: 0; }
+        #page { min-height: 0; box-shadow: none; padding-bottom: 32px; }
+        .banner { height: 150px; margin-bottom: 24px; }
+        nav.tabs { gap: 8px; margin-bottom: 28px; }
+        nav.tabs a { font-size: 13pt; padding: 12px 16px; }
+        nav.tabs .dropdown-menu { left: auto; right: 0; transform: translateY(-6px); }
+        nav.tabs .dropdown:hover .dropdown-menu,
+        nav.tabs .dropdown:focus-within .dropdown-menu { transform: translateY(0); }
+        nav.tabs .dropdown-menu a { padding: 14px 14px; }
+        h1 { font-size: 34pt; line-height: 1.05em; text-shadow: 2px 2px 0px var(--lavender); }
+        p.intro { font-size: 17pt; line-height: 1.5em; margin: 16px auto 24px auto; }
+        .video-caption { font-size: 14pt; margin-bottom: 28px; }
+        .insta-label { font-size: 16pt; }
+        .signature-row { gap: 12px; }
+        .signature-row img { height: 28px; }
+    }
 </style>
 </head>
 <body>
@@ -220,18 +250,18 @@
     </div>
     <nav class="tabs">
         <a href="assignment1.html">Home</a>
-        <a href="assignment2.html" class="active">Video</a>
         <div class="dropdown">
-            <a href="assignment4.html" class="dropdown-toggle">Portfolio</a>
+            <a href="assignment12.html" class="dropdown-toggle">Portfolio</a>
             <div class="dropdown-menu">
                 <a href="assignment4.html">Gallery View</a>
                 <a href="assignment5.html">Table View</a>
                 <a href="assignment6.html">Grid View</a>
             </div>
         </div>
+        <a href="assignment2.html" class="active">Video</a>
         <a href="assignment7.html">Contact Me!</a>
         <div class="dropdown">
-            <a href="assignment8.html" class="dropdown-toggle">Other</a>
+            <a href="assignment8.html" class="dropdown-toggle">Playground</a>
             <div class="dropdown-menu">
                 <a href="assignment8.html">Type Sample</a>
                 <a href="assignment9.html">Responsive Design</a>
@@ -241,16 +271,15 @@
     </nav>
     <h1 class="page-title">Video Introduction</h1>
     <p class="intro">Feel free to <span class="highlight">click play!</span> Here's what I'm all about:</p>
-
-    <video class="video-frame" controls width="720" height="405" poster="video-poster.png">
+    <video class="video-frame" controls width="720" height="405" poster="video-poster.png" aria-label="Video introduction from Antonella">
         <source src="intro.mp4" type="video/mp4">
-        <a href="intro.mp4"></a>
+        <a href="intro.mp4">Download the video</a>
     </video>
     <p class="video-caption">A little tour of my assorted interests (≧◡≦)</p>
     <div class="insta-wrap">
         <div class="insta-block">
             <p class="insta-label">Find me on Instagram!</p>
-            <a class="insta-btn" href="https://www.instagram.com/sole.olls/" target="_blank">
+            <a class="insta-btn" href="https://www.instagram.com/sole.olls/" target="_blank" rel="noopener noreferrer">
                 @sole.olls
             </a>
         </div>
